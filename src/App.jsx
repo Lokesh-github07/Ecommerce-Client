@@ -1,3 +1,4 @@
+
 import {
   BrowserRouter,
   Routes,
@@ -30,31 +31,43 @@ function App() {
 
         <Routes>
 
+          {/* Home Page */}
           <Route
             path="/"
             element={<Home />}
           />
 
+          {/* All Products */}
           <Route
             path="/products"
             element={<Products />}
           />
 
+          {/* Products by Category */}
+          <Route
+            path="/category/:category"
+            element={<Products />}
+          />
+
+          {/* Product Details */}
           <Route
             path="/products/:id"
             element={<ProductDetails />}
           />
 
+          {/* Cart */}
           <Route
             path="/cart"
             element={<Cart />}
           />
 
+          {/* Checkout */}
           <Route
             path="/checkout"
             element={<Checkout />}
           />
 
+          {/* Authentication */}
           <Route
             path="/login"
             element={<Login />}
@@ -65,6 +78,7 @@ function App() {
             element={<Register />}
           />
 
+          {/* User Pages */}
           <Route
             path="/profile"
             element={<Profile />}
@@ -75,6 +89,7 @@ function App() {
             element={<Orders />}
           />
 
+          {/* 404 Page */}
           <Route
             path="*"
             element={<NotFound />}

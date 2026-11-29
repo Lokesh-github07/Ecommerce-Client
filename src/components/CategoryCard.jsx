@@ -1,18 +1,33 @@
+
+import { Link } from "react-router-dom";
+
 function CategoryCard({ category }) {
+
   return (
-    <div className="category-card">
+
+    <Link
+      to={`/category/${category.name.toLowerCase()}`}
+      className="category-card"
+    >
 
       <div className="category-icon">
         {category.icon}
       </div>
 
-      <h3>{category.name}</h3>
+      <h3>
+        {category.name}
+      </h3>
 
       <p>
         {category.description}
       </p>
 
-    </div>
+      <span className="category-link">
+        Explore Category →
+      </span>
+
+    </Link>
+
   );
 }
 

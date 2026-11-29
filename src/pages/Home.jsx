@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import CategoryCard from "../components/CategoryCard";
 
@@ -29,7 +30,7 @@ function Home() {
   return (
     <div>
 
-      {/* Hero */}
+      {/* Hero Section */}
 
       <section className="hero">
 
@@ -62,7 +63,7 @@ function Home() {
       </section>
 
 
-      {/* Categories */}
+      {/* Categories Section */}
 
       <section className="section">
 
@@ -82,7 +83,7 @@ function Home() {
       </section>
 
 
-      {/* Features */}
+      {/* Features Section */}
 
       <section className="features">
 
