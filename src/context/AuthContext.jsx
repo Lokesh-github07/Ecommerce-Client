@@ -45,28 +45,43 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const register = async (name, email, password) => {
-    try {
-      const { data } = await api.post("/auth/register", {
-        name,
-        email,
-        password,
-      });
+  
+const register = async (name, email, password) => {
+  try {
+    const { data } = await api.post("/auth/register", {
+      name,
+      email,
+      password,
+    });
 
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
+    console.log("Registration response:", data);
 
-      setToken(data.token);
-      setUser(data.user);
-
-      return { success: true };
-    } catch (error) {
-      return {
-        success: false,
-        message: error.response?.data?.message || "Registration failed",
-      };
+    if (!data.token || !data.user) {
+      throw new Error("Backend did not return token and user");
     }
-  };
+
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("user", JSON.stringify(data.user));
+
+    setToken(data.token);
+    setUser(data.user);
+
+    return { success: true };
+
+  } catch (error) {
+    console.error("Registration error:", error);
+    console.error("Backend response:", error.response?.data);
+
+    return {
+      success: false,
+      message:
+        error.response?.data?.message ||
+        error.response?.data?.error ||
+        error.message ||
+        "Registration failed",
+    };
+  }
+};
 
   const logout = () => {
     localStorage.removeItem("token");
