@@ -1,5 +1,7 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Register() {
   const [name, setName] = useState("");
@@ -7,19 +9,29 @@ function Register() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const navigate = useNavigate();
+  const { register } = useAuth();
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setLoading(true);
 
-    // Simulate registration API call
-    setTimeout(() => {
+    try {
+      const result = await register(name, email, password);
+
+      if (result.success) {
+        // Registration automatically logs the user in
+        navigate("/");
+      } else {
+        setError(result.message || "Registration failed");
+      }
+    } catch (err) {
+      setError("Something went wrong. Please try again.");
+    } finally {
       setLoading(false);
-      console.log("Registration submitted", { name, email, password });
-      navigate("/login");
-    }, 1000);
+    }
   };
 
   return (
@@ -27,14 +39,21 @@ function Register() {
       <div style={styles.card}>
         <div style={styles.header}>
           <h2 style={styles.title}>Create Account</h2>
-          <p style={styles.subtitle}>Sign up to start shopping</p>
+          <p style={styles.subtitle}>
+            Sign up to start shopping
+          </p>
         </div>
 
-        {error && <div style={styles.errorAlert}>{error}</div>}
+        {error && (
+          <div style={styles.errorAlert}>
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} style={styles.form}>
           <div style={styles.inputGroup}>
             <label style={styles.label}>Full Name</label>
+
             <input
               type="text"
               placeholder="John Doe"
@@ -47,6 +66,7 @@ function Register() {
 
           <div style={styles.inputGroup}>
             <label style={styles.label}>Email Address</label>
+
             <input
               type="email"
               placeholder="name@example.com"
@@ -59,12 +79,14 @@ function Register() {
 
           <div style={styles.inputGroup}>
             <label style={styles.label}>Password</label>
+
             <input
               type="password"
               placeholder="Create a strong password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
+              minLength={8}
               style={styles.input}
             />
           </div>

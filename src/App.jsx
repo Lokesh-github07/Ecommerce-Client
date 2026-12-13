@@ -7,6 +7,8 @@ import {
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ProtectedRoute from "./components/ProtectedRoute";
+import AuthRedirect from "./components/AuthRedirect";
 
 import Home from "./pages/Home";
 import Products from "./pages/Products";
@@ -24,83 +26,35 @@ import "./index.css";
 function App() {
   return (
     <BrowserRouter>
-
       <Navbar />
 
       <main className="main-content">
-
         <Routes>
 
-          {/* Home Page */}
-          <Route
-            path="/"
-            element={<Home />}
-          />
+          {/* Guest Only */}
+          <Route element={<AuthRedirect />}>
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+          </Route>
 
-          {/* All Products */}
-          <Route
-            path="/products"
-            element={<Products />}
-          />
+          {/* All Protected Routes */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/category/:category" element={<Products />} />
+            <Route path="/products/:id" element={<ProductDetails />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/orders" element={<Orders />} />
+          </Route>
 
-          {/* Products by Category */}
-          <Route
-            path="/category/:category"
-            element={<Products />}
-          />
-
-          {/* Product Details */}
-          <Route
-            path="/products/:id"
-            element={<ProductDetails />}
-          />
-
-          {/* Cart */}
-          <Route
-            path="/cart"
-            element={<Cart />}
-          />
-
-          {/* Checkout */}
-          <Route
-            path="/checkout"
-            element={<Checkout />}
-          />
-
-          {/* Authentication */}
-          <Route
-            path="/login"
-            element={<Login />}
-          />
-
-          <Route
-            path="/register"
-            element={<Register />}
-          />
-
-          {/* User Pages */}
-          <Route
-            path="/profile"
-            element={<Profile />}
-          />
-
-          <Route
-            path="/orders"
-            element={<Orders />}
-          />
-
-          {/* 404 Page */}
-          <Route
-            path="*"
-            element={<NotFound />}
-          />
+          <Route path="*" element={<NotFound />} />
 
         </Routes>
-
       </main>
 
       <Footer />
-
     </BrowserRouter>
   );
 }

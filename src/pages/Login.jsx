@@ -1,39 +1,64 @@
+
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const location = useLocation();
+
+  const redirectTo = location.state?.from?.pathname || "/";
+
   const navigate = useNavigate();
+  const { login } = useAuth();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
+ 
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setError("");
+  setLoading(true);
 
-    // Simulate login API call or hook up with your auth service here
-    setTimeout(() => {
-      setLoading(false);
-      console.log("Login submitted", { email, password });
-      navigate("/");
-    }, 1000);
-  };
+  try {
+    const result = await login(email, password);
+
+    if (result.success) {
+      navigate(redirectTo, { replace: true });
+    } else {
+      setError(result.message || "Invalid email or password");
+    }
+  } catch (err) {
+    setError("Something went wrong. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   return (
     <div style={styles.container}>
       <div style={styles.card}>
         <div style={styles.header}>
           <h2 style={styles.title}>Welcome Back</h2>
-          <p style={styles.subtitle}>Please sign in to your account</p>
+          <p style={styles.subtitle}>
+            Please sign in to your account
+          </p>
         </div>
 
-        {error && <div style={styles.errorAlert}>{error}</div>}
+        {error && (
+          <div style={styles.errorAlert}>
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} style={styles.form}>
           <div style={styles.inputGroup}>
-            <label style={styles.label}>Email Address</label>
+            <label style={styles.label}>
+              Email Address
+            </label>
+
             <input
               type="email"
               placeholder="name@example.com"
@@ -46,11 +71,18 @@ function Login() {
 
           <div style={styles.inputGroup}>
             <div style={styles.labelRow}>
-              <label style={styles.label}>Password</label>
-              <Link to="/forgot-password" style={styles.forgotLink}>
+              <label style={styles.label}>
+                Password
+              </label>
+
+              <Link
+                to="/forgot-password"
+                style={styles.forgotLink}
+              >
                 Forgot password?
               </Link>
             </div>
+
             <input
               type="password"
               placeholder="Enter your password"
@@ -151,7 +183,6 @@ const styles = {
     border: "1px solid #cbd5e1",
     borderRadius: "8px",
     outline: "none",
-    transition: "border-color 0.2s, box-shadow 0.2s",
     boxSizing: "border-box",
     backgroundColor: "#fff",
     color: "#0f172a",
@@ -166,7 +197,6 @@ const styles = {
     border: "none",
     borderRadius: "8px",
     cursor: "pointer",
-    transition: "background-color 0.2s",
     marginTop: "0.5rem",
   },
   errorAlert: {
