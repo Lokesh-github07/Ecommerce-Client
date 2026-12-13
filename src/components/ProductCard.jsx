@@ -1,38 +1,45 @@
+
 import { Link } from "react-router-dom";
 
 function ProductCard({ product }) {
   return (
     <div className="product-card">
 
-      <div className="product-image">
-        <img
-          src={product.image}
-          alt={product.name}
-        />
-      </div>
+      <Link
+        to={`/products/${product.id}`}
+        className="product-card-link"
+      >
 
-      <div className="product-info">
-
-        <h3>{product.name}</h3>
-
-        <p className="product-category">
-          {product.category}
-        </p>
-
-        <div className="product-rating">
-          ⭐ {product.rating}
+        <div className="product-image">
+          <img
+            src={product.image}
+            alt={product.name}
+          />
         </div>
 
-        <h2>₹{product.price}</h2>
+        <div className="product-info">
 
-        <Link
-          to={`/products/${product.id}`}
-          className="view-product"
-        >
-          View Product
-        </Link>
+          <h3>{product.name}</h3>
 
-      </div>
+          <p className="product-category">
+            {product.category}
+          </p>
+
+          <div className="product-rating">
+            ⭐ {product.rating}
+          </div>
+
+          <h2>
+            ₹{product.price.toLocaleString("en-IN")}
+          </h2>
+
+          <span className="view-product">
+            View Product →
+          </span>
+
+        </div>
+
+      </Link>
 
     </div>
   );
